@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mail Room &mdash; Spam Classifier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <div class="desk">
+    <header class="desk-header">
+      <div class="eyebrow">MAIL ROOM &middot; INSPECTION DESK</div>
+      <h1>Is this envelope safe to open?</h1>
+      <p class="sub">Drop in a message below. The model steams it open, reads the contents, and stamps a verdict &mdash; <span class="tag">HAM</span> or <span class="tag tag-spam">SPAM</span>.</p>
+    </header>
+
+    <main class="slot">
+      <div class="envelope-card">
+        <label for="message" class="slit-label">Message contents</label>
+        <textarea id="message" placeholder="Paste an email or SMS here... e.g. &quot;WINNER!! You have been selected to receive a $1000 prize, text CLAIM to 88888 now!&quot;"></textarea>
+
+        <div class="controls">
+          <button id="classifyBtn" class="stamp-btn">Inspect message</button>
+          <button id="sampleBtn" class="ghost-btn" type="button">Try a sample</button>
+        </div>
+        <div id="errorBox" class="error-box" hidden></div>
+      </div>
+
+      <div class="result-panel" id="resultPanel" hidden>
+        <div class="stamp" id="stampMark">
+          <span id="stampText">HAM</span>
+        </div>
+        <div class="verdict-detail">
+          <div class="confidence-row">
+            <span class="conf-label">HAM</span>
+            <div class="bar"><div class="bar-fill ham" id="hamBar"></div></div>
+            <span class="conf-value" id="hamValue">0%</span>
+          </div>
+          <div class="confidence-row">
+            <span class="conf-label">SPAM</span>
+            <div class="bar"><div class="bar-fill spam" id="spamBar"></div></div>
+            <span class="conf-value" id="spamValue">0%</span>
+          </div>
+          <p class="model-note">Model on duty: <strong id="modelName">{{ model_name }}</strong></p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="desk-footer">
+      <p>Trained with TF&#8209;IDF + Naive Bayes / Linear SVM on 5,500+ labeled messages.</p>
+    </footer>
+  </div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
